@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tipo Test Fabricación</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Cabecera técnica superior -->
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-badge" aria-hidden="true">TF</span>
+        <span class="brand-name">Tipo Test Fabricación</span>
+      </div>
+      <button
+        type="button"
+        id="btn-exit-test"
+        class="btn btn-ghost btn-sm hidden"
+        aria-label="Salir del test y volver al inicio"
+      >
+        Salir
+      </button>
+    </header>
+
+    <!-- Contenido principal -->
+    <main class="main-content" id="main-content">
+      <!-- PANTALLA DE INICIO -->
+      <section id="screen-home" class="screen card home-card" aria-labelledby="home-title">
+        <div class="home-hero">
+          <p class="eyebrow">Práctica de Procesos de Fabricación</p>
+          <h1 id="home-title" class="home-title">Tipo Test Fabricación</h1>
+          <p class="home-subtitle">
+            Pon a prueba tus conocimientos con las <span id="total-questions-badge">52</span> preguntas del temario en orden aleatorio.
+          </p>
+        </div>
+
+        <div class="mode-grid">
+          <div class="mode-option">
+            <button type="button" id="btn-start-study" class="btn btn-primary btn-mode">
+              <span class="mode-title">Modo Estudio</span>
+              <span class="mode-tag">Corrección inmediata</span>
+            </button>
+            <p class="mode-desc">
+              Responde pregunta a pregunta con retroalimentación al instante, explicación visual de aciertos y fallos y marcador en vivo.
+            </p>
+          </div>
+
+          <div class="mode-option">
+            <button type="button" id="btn-start-exam" class="btn btn-accent btn-mode">
+              <span class="mode-title">Modo Examen</span>
+              <span class="mode-tag">Simulación completa</span>
+            </button>
+            <p class="mode-desc">
+              Navega libremente entre todas las preguntas, cambia tus respuestas antes de entregar y obtén tu nota sobre 10 al finalizar.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANTALLA DE TEST (ESTUDIO Y EXAMEN) -->
+      <section id="screen-quiz" class="screen card quiz-card hidden" aria-live="polite">
+        <div class="quiz-top">
+          <div class="quiz-meta">
+            <span id="quiz-mode-label" class="mode-pill">Modo Estudio</span>
+            <span id="quiz-progress-text" class="progress-text">Pregunta 1 de 52</span>
+          </div>
+
+          <!-- Marcador en vivo (solo Modo Estudio) -->
+          <div id="study-counters" class="study-counters hidden" aria-label="Marcador en vivo">
+            <span class="counter counter-correct">
+              Aciertos: <strong id="count-correct">0</strong>
+            </span>
+            <span class="counter counter-wrong">
+              Fallos: <strong id="count-wrong">0</strong>
+            </span>
+          </div>
+        </div>
+
+        <!-- Barra de progreso -->
+        <div
+          class="progress-track"
+          role="progressbar"
+          aria-valuemin="0"
+          aria-valuemax="52"
+          aria-valuenow="1"
+          id="progress-bar-container"
+        >
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+
+        <!-- Enunciado de la pregunta -->
+        <div class="question-block">
+          <h2 id="question-text" class="question-text"></h2>
+        </div>
+
+        <!-- Opciones de respuesta -->
+        <div id="options-list" class="options-list" role="group" aria-label="Opciones de respuesta"></div>
+
+        <!-- Mensaje de feedback (solo Modo Estudio) -->
+        <div id="study-feedback" class="feedback-banner hidden" role="status" aria-live="assertive"></div>
+
+        <!-- Controles de navegación -->
+        <div class="quiz-actions">
+          <button type="button" id="btn-prev" class="btn btn-secondary hidden">
+            Anterior
+          </button>
+          <div class="quiz-actions-right">
+            <button type="button" id="btn-next" class="btn btn-primary hidden">
+              Siguiente
+            </button>
+            <button type="button" id="btn-finish-exam" class="btn btn-accent hidden">
+              Finalizar examen
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANTALLA DE RESULTADOS (MODO ESTUDIO) -->
+      <section id="screen-study-results" class="screen card results-card hidden" aria-labelledby="study-results-title">
+        <p class="eyebrow">Resumen de práctica</p>
+        <h2 id="study-results-title" class="results-title">Estudio completado</h2>
+
+        <div class="stats-grid">
+          <div class="stat-box stat-correct">
+            <span class="stat-label">Aciertos</span>
+            <strong id="study-final-correct" class="stat-value">0</strong>
+          </div>
+          <div class="stat-box stat-wrong">
+            <span class="stat-label">Fallos</span>
+            <strong id="study-final-wrong" class="stat-value">0</strong>
+          </div>
+          <div class="stat-box stat-percent">
+            <span class="stat-label">Porcentaje</span>
+            <strong id="study-final-percent" class="stat-value">0%</strong>
+          </div>
+        </div>
+
+        <div class="results-actions">
+          <button type="button" id="btn-repeat-study" class="btn btn-primary">
+            Repetir estudio
+          </button>
+          <button type="button" id="btn-study-home" class="btn btn-secondary">
+            Volver al inicio
+          </button>
+        </div>
+      </section>
+
+      <!-- PANTALLA DE RESULTADOS (MODO EXAMEN) -->
+      <section id="screen-exam-results" class="screen card results-card hidden" aria-labelledby="exam-results-title">
+        <p class="eyebrow">Evaluación finalizada</p>
+        <h2 id="exam-results-title" class="results-title">Resultados del examen</h2>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-label">Puntuación</span>
+            <strong id="exam-score-fraction" class="stat-value">0 / 52</strong>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Porcentaje</span>
+            <strong id="exam-score-percent" class="stat-value">0%</strong>
+          </div>
+          <div class="stat-box stat-highlight">
+            <span class="stat-label">Nota sobre 10</span>
+            <strong id="exam-score-ten" class="stat-value">0.00</strong>
+          </div>
+        </div>
+
+        <div class="results-actions">
+          <button type="button" id="btn-review-exam" class="btn btn-secondary">
+            Revisar respuestas
+          </button>
+          <button type="button" id="btn-repeat-exam" class="btn btn-accent">
+            Hacer otro examen
+          </button>
+          <button type="button" id="btn-exam-home" class="btn btn-ghost">
+            Volver al inicio
+          </button>
+        </div>
+
+        <!-- Contenedor de revisión detallada -->
+        <div id="exam-review-container" class="review-container hidden" aria-label="Revisión de respuestas">
+          <h3 class="review-heading">Revisión detallada</h3>
+          <div id="exam-review-list" class="review-list"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal accesible de confirmación -->
+  <div id="confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-message">
+    <div class="modal-box card">
+      <h3 id="modal-title" class="modal-title">Confirmar acción</h3>
+      <p id="modal-message" class="modal-message"></p>
+      <div class="modal-actions">
+        <button type="button" id="btn-modal-cancel" class="btn btn-secondary">Cancelar</button>
+        <button type="button" id="btn-modal-confirm" class="btn btn-accent">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
